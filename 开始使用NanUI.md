@@ -1,17 +1,28 @@
-#开始使用NanUI
+**NanUI文档目录**
+- [NanUI简介](http://blog.csdn.net/linxuanchen/article/details/78902929)
+- [开始使用NanUI](http://blog.csdn.net/linxuanchen/article/details/78904740)
+- [打包并使用内嵌式的HTML/CSS/JS资源](http://blog.csdn.net/linxuanchen/article/details/78907626)
+- [使用网页来设计整个窗口](http://blog.csdn.net/linxuanchen/article/details/78910521)
+- [如何实现C#与Javascript的相互通信](http://blog.csdn.net/linxuanchen/article/details/79039672)
+- 如何处理NanUI中的下载过程 - DonwloadHandler的使用*(待更新。。。)*
+- 如何处理NanUI中的弹窗过程 - LifeSpanHandler的使用*(待更新。。。)*
+- 如何控制Javascript对话框 - JsDialogHandler的使用*(待更新。。。)*
+- 自定义资源处理程序 *(待更新。。。)*
 
-##第一步 创建项目
+# 开始使用NanUI
+
+## 第一步 创建项目
 本文将介绍如何使用NanUI来创建一个简单的网页应用程序。首先，在Visual Studio中新建一个Window 窗体应用项目。.NET Framework版本可以选择从4.0或者更高的版本。
 
-![这里写图片描述](http://img.blog.csdn.net/20171226161840573)
+![这里写图片描述](http://img.blog.csdn.net/20171226161840573?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbGlueHVhbmNoZW4=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 
-##第二步 添加引用
+## 第二步 添加引用
 从Nuget包管理器添加NetDimension.NanUI.dll的引用和CEF依赖项，或者您也可以在**程序包管理器控制台**中输入指令``Install-Package NetDimension.NanUI``来安装引用和依赖项。
 在此步骤中Nuget将自动在项目中添加对NanUI的引用以及对应版本的CEF包。当前默认的CEF支持包的版本为CEF 3.2987.1601.gf035232 / Chromium 57.0.2987.133。您无需手动适配CEF版本（手动适配其他版本CEF可能将导致程序运行不正常）。
 
-![这里写图片描述](http://img.blog.csdn.net/20171226162950650)
+![这里写图片描述](http://img.blog.csdn.net/20171226162950650?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbGlueHVhbmNoZW4=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 
-##第三步 初始化环境
+## 第三步 初始化环境
 使用NanUI之前，需要初始化CEF运行环境，在此步骤中，可以针对CEF进行一些设置，例如关闭CEF跨域检测（这样就可以直接通过JS请求非域名中的数据）、设置CEF语言等。
 NanUI使用静态类Bootstrap的Load方法来进行CEF的初始化和加载操作。如果需要修改CEF的相关启动参数，需要在Load方法之前使用**BeforeCefCommandLineProcessing**或者**BeforeCefInitialize**代理属性来完成相应的操作。
 需要注意的是，Load方法中需要手动指定CEF依赖项的架构和目录结构，如果使用默认的CEF目录结构，需要显式的指定CEF根目录，Resources文件夹目录和locales目录。使用Load方法的第一个参数来指定当前应用程序是运行在32位环境还是64位环境中，默认情况下，使用**Auto**方式来让NanUI自动检测应用程序运行的环境。
@@ -70,7 +81,7 @@ namespace FirstNanUIApplication
 ```
 按照上面代码修改Program.cs文件后编译并运行项目，Visual Studio将自动将CEF包拷贝到应用程序所在目录，目录结构如图所示。
 
-![这里写图片描述](http://img.blog.csdn.net/20171226165219706)
+![这里写图片描述](http://img.blog.csdn.net/20171226165219706?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbGlueHVhbmNoZW4=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 
 如果需要指定NanUI在特定的系统架构中运行，那么在指定Load的第一项参数时，可以按照需要来指定x64（64位环境）或者x86（32位环境），同样的，如果使用上图中的目录结构，您任然需要手动指定CEF各个文件夹的路径。
 
@@ -84,7 +95,7 @@ if(Bootstrap.Load(PlatformArch.x86))
 ```
 这时，需要将生成目录中的文件结构调整为：
 
-![这里写图片描述](http://img.blog.csdn.net/20171226170041508)
+![这里写图片描述](http://img.blog.csdn.net/20171226170041508?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbGlueHVhbmNoZW4=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 
 上图调整CEF文件的操作可以简单的总结为：
 - 拷贝fx\Resources文件夹中的所有文件到应用程序同级目录
@@ -93,13 +104,13 @@ if(Bootstrap.Load(PlatformArch.x86))
 
 同时，在VS的配置管理器中添加平台设置，将项目的目标平台指定为所需要的平台。
 
-![这里写图片描述](http://img.blog.csdn.net/20171226170610062)
+![这里写图片描述](http://img.blog.csdn.net/20171226170610062?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbGlueHVhbmNoZW4=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 
 指定平台架构的好处是您可以极大的缩减您软件包的大小，如上述例子中所示的，将项目指定为x86架构后，发布软件时只需要包括32位的CEF运行文件，这将减少近40M的体积。
 
 至此，您已经完成了全部初始化CEF运行环境的操作。
 
-##第三步 使用NanUI来加载网页
+## 第三步 使用NanUI来加载网页
 完成了上述各项初始化的操作后，您就可以来验证一下NanUI是否能正常运行了。修改Form1.cs文件中的基类Form为Formium，并且继承Formium的构造函数来指定初始化当前窗体的网址和如何呈现当前窗体的样式。
 
 Formium的构造方法需要两个参数，**初始的网页地址**以及是否使用**NanUI的无边框窗体引擎**来呈现窗体（使用无边框引擎，您可以完全按照您的意愿来设计窗体样式，这是一件非常酷的事情，后面的教程中将详细介绍如何使用这项功能）。
@@ -135,7 +146,7 @@ namespace FirstNanUIApplication
 ```
 至此，一个最简单的NanUI应用程序就完成了，运行项目将得到如下结果：
 
-![这里写图片描述](http://img.blog.csdn.net/20171226173034815)
+![这里写图片描述](http://img.blog.csdn.net/20171226173034815?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbGlueHVhbmNoZW4=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 
 ## 可能会遇到的问题
 ### 运行项目后窗体中没有内容（白屏）
@@ -145,7 +156,7 @@ namespace FirstNanUIApplication
 
 ### 网页中所有带title属性的html标记都不现实工具提示
 如果出现这个问题，那么您需要在您的项目中添加一个**应用程序清单文件:app.manifest**：
-![这里写图片描述](http://img.blog.csdn.net/20171226173856299)
+![这里写图片描述](http://img.blog.csdn.net/20171226173856299?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvbGlueHVhbmNoZW4=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 
 并且取消**启用 Windows 公共控件和对话框的主题(Windows XP 和更高版本) **段中的注释：
 ```
@@ -165,7 +176,7 @@ namespace FirstNanUIApplication
 ```
 然后在**项目属性**的**应用程序**选项卡中找到**清单**项目，并指定其中内容为刚才的**app.manifest**，重新运行项目，这时网页中的所有带title属性的标签就能正常显示工具提示了。
 
-##示例源码
+## 示例源码
 ```
 git clone https://github.com/NetDimension/NanUI-Examples-01-Start-Using-NanUI.git
 ```
