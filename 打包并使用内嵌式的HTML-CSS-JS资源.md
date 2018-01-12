@@ -1,15 +1,3 @@
-**NanUI文档目录**
-- [NanUI简介](http://blog.csdn.net/linxuanchen/article/details/78902929)
-- [开始使用NanUI](http://blog.csdn.net/linxuanchen/article/details/78904740)
-- [打包并使用内嵌式的HTML/CSS/JS资源](http://blog.csdn.net/linxuanchen/article/details/78907626)
-- [使用网页来设计整个窗口](http://blog.csdn.net/linxuanchen/article/details/78910521)
-- [如何实现C#与Javascript的相互通信](http://blog.csdn.net/linxuanchen/article/details/79039672)
-- 如何处理NanUI中的下载过程 - DonwloadHandler的使用*(待更新。。。)*
-- 如何处理NanUI中的弹窗过程 - LifeSpanHandler的使用*(待更新。。。)*
-- 如何控制Javascript对话框 - JsDialogHandler的使用*(待更新。。。)*
-- 自定义资源处理程序 *(待更新。。。)*
-
-# 打包并使用内嵌式的HTML/CSS/JS资源
 在使用HTML/CSS/JS设计软件界面时，如果每次都从远程服务器加载资源那显然是不现实的：如果界面是从远程服务器获取，遇到网速不佳时，那么将给用户带来非常糟糕的体验。为了避免这种尴尬的局面，NanUI可以将呈现界面的HTML/CSS/JS等文件作为嵌入资源编译到项目中，这样操纵既可以加速软件界面的加载速度，也可以避免界面遭到恶意修改。
 
 下面的文章将详细介绍如何将HTML/CSS/JS等文件打包到项目中。
