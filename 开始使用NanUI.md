@@ -1,16 +1,3 @@
-**NanUI文档目录**
-- [NanUI简介](http://blog.csdn.net/linxuanchen/article/details/78902929)
-- [开始使用NanUI](http://blog.csdn.net/linxuanchen/article/details/78904740)
-- [打包并使用内嵌式的HTML/CSS/JS资源](http://blog.csdn.net/linxuanchen/article/details/78907626)
-- [使用网页来设计整个窗口](http://blog.csdn.net/linxuanchen/article/details/78910521)
-- [如何实现C#与Javascript的相互通信](http://blog.csdn.net/linxuanchen/article/details/79039672)
-- 如何处理NanUI中的下载过程 - DonwloadHandler的使用*(待更新。。。)*
-- 如何处理NanUI中的弹窗过程 - LifeSpanHandler的使用*(待更新。。。)*
-- 如何控制Javascript对话框 - JsDialogHandler的使用*(待更新。。。)*
-- 自定义资源处理程序 *(待更新。。。)*
-
-# 开始使用NanUI
-
 ## 第一步 创建项目
 本文将介绍如何使用NanUI来创建一个简单的网页应用程序。首先，在Visual Studio中新建一个Window 窗体应用项目。.NET Framework版本可以选择从4.0或者更高的版本。
 
