@@ -54,7 +54,8 @@ namespace EmbeddedHtmlResources
 			if (Bootstrap.Load(PlatformArch.Auto, System.IO.Path.Combine(Application.StartupPath, "fx"), System.IO.Path.Combine(Application.StartupPath, "fx\\Resources"), System.IO.Path.Combine(Application.StartupPath, "fx\\Resources\\locales")))
 			{
 				//注册嵌入资源，并为指定资源指定一个假的域名my.resource.local
-				Bootstrap.RegisterAssemblyResources(System.Reflection.Assembly.GetExecutingAssembly(), "my.resource.local");
+				//如果需要指定基础路径，请指定第二个参数。例如：资源文件保存在www目录中，指定第二个参数为www后，就可以直接通过my.resource.local/[资源名称]来访问到www/[资源名称]文件，而不需要再显示的指定www目录。
+				Bootstrap.RegisterAssemblyResources(System.Reflection.Assembly.GetExecutingAssembly(), null,"my.resource.local");
 
 				Application.Run(new Form1());
 			}
