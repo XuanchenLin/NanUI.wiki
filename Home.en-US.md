@@ -14,10 +14,9 @@ WinFormium, the rendering engine of NanUI is based on Chromium Embedded Framewor
 
 And WinFormium's JavaScript Bridge can easily and concisely relize the communication and data exchanges between the browser and .NET enviroment.
 
-
 Using NanUI will bring you unlimited possibilities for designing and developmenting the UI of traditional WinForm applications!
 
-**If you like NanUI project, please light up a star⭐ for this project!** 
+**If you like NanUI project, please light up a star⭐ for this project!**
 
 Please consider rewarding the project author or sponsoring the project so that the NanUI project can be developed and iterated continuously. Thank you for your support and attention!
 
@@ -28,6 +27,7 @@ https://github.com/NetDimension/NanUI/
 https://gitee.com/linxuanchen/NanUI/
 
 ### Requirements
+
 - Windows 7 x86/x64 SP1 and newer
 - .NET Framework 4.6.2 and above / .NET Core 3.1
 
@@ -41,7 +41,7 @@ Follow the LGPL-3.0:
 2. If your project uses and modifies the source code of NanUI, then your project also needs to use the LGPL agreement to open source, and keep the copyright information of NanUI in your derivative project: `Powered by NanUI`.
 3. If you need to use source code of NanUI in a non-open source application, in order to protect your legal rights, please consider purchasing a commercial license from the project author.
 
-For more details of LGPL-3.0 [please see](docs/en-US/Licence.md). The NanUI project is based on many open source projects, for dependency licenses [please see](docs/en-US/Dependences.md)。
+For more details of LGPL-3.0 [please see](en-US/Licence.md). The NanUI project is based on many open source projects, for dependency licenses [please see](en-US/Dependences.md)。
 
 ---
 
@@ -57,7 +57,7 @@ For more details of LGPL-3.0 [please see](docs/en-US/Licence.md). The NanUI proj
 PM> Install-Package NetDimension.NanUI
 ```
 
-Use ``NuGet Package Manager`` or ``Package Manager Console`` in Visual Studio to install the NanUI package. According to the type of your project (.NET Framwork or .NET Core), it will install the appropriate assembly to your project automatically.
+Use `NuGet Package Manager` or `Package Manager Console` in Visual Studio to install the NanUI package. According to the type of your project (.NET Framwork or .NET Core), it will install the appropriate assembly to your project automatically.
 
 2.Install NanUI Runtime
 
@@ -65,7 +65,7 @@ Use ``NuGet Package Manager`` or ``Package Manager Console`` in Visual Studio to
 PM>  Install-Package NetDimension.NanUI.Runtime
 ```
 
-Just like installing NanUI assembly above, Use ``NuGet Package Manager`` or ``Package Manager Console`` in Visual Studio to install the NanUI runtime. This package mainly contains files related to the Embedded Chromium Framework. 
+Just like installing NanUI assembly above, Use `NuGet Package Manager` or `Package Manager Console` in Visual Studio to install the NanUI runtime. This package mainly contains files related to the Embedded Chromium Framework.
 According to the architecture of your project (AnyCPU, x86 or x64), this package will copy the runtime files to output directory corresponding to current architecture after project is compiled.
 
 **NanUI SDK**
@@ -112,6 +112,7 @@ class Program
 ```
 
 2.Write the code of host window
+
 ```C#
 using NetDimension.NanUI;
 using NetDimension.NanUI.HostWindow;
@@ -132,13 +133,14 @@ class MainWindow : Formium
   protected override void OnReady()
   {
     // Perform operations of browser here
-    
+
     //ShowDevTools();
     //ExecuteJavaScript("alert('Hello NanUI')");
   }
 }
 
 ```
+
 No more complicated steps, just writing few code and your project will run smoothly.
 
 ---
@@ -147,7 +149,7 @@ No more complicated steps, just writing few code and your project will run smoot
 
 ### Examples
 
-![Examples](docs/images/preview-animation.png)
+![Examples](images/preview-animation.png)
 
 The latest version of NanUI supports a variety of window types. The example in the above includes the commonly used `System Native Window Style`, `Borderless Window Style`, `Win10 Acrylic Window Style`, and `Layered Window Style`.
 
@@ -157,10 +159,9 @@ You can get the source code of NanUI and learn more about each window's implemen
 
 The development documentation will help you quickly and easily start to develop with NanUI.
 
-- [NanUI Documentation](docs/README.md)
+- [NanUI Documentation](README.md)
 
 The NanUI document is currently being gradually improved. If you are willing to help translate documents to different languages, please contact me or directly submit a Pull Request for the documents in other languages. Thank you!
-
 
 ## Reward and Sponsorship
 
@@ -168,8 +169,8 @@ The NanUI project is an open source project based on the LGPL-3.0 agreement and 
 
 Use WeChat or Alipay to scan the QR code below to make a donation.
 
-![DONATE](docs/images/qrcode.png)
+![DONATE](images/qrcode.png)
 
 If you are not in China, please click the icon below to jump to the PayPal to make a donation.
 
-[![DONATE](docs/images/paypal.png)](https://www.paypal.me/mrjson)
+[![DONATE](images/paypal.png)](https://www.paypal.me/mrjson)
