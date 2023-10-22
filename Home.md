@@ -1,8 +1,3 @@
-<p align="center">
-    <img src="./assets/WinFormiumLogo.png" width="144" />
-</p>
-<h1 align="center">WinFormium Documentation</h1>
-
 ## ⭐ Introduction
 
 WinFormium (formerly known as NanUI) is an open-source framework for creating WinForm applications with HTML5, CSS3, and JavaScript on the .NET platform.
